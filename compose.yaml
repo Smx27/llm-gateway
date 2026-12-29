@@ -1,0 +1,13 @@
+services:
+  gateway:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - gateway-data:/data
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      MASTER_KEY: ${MASTER_KEY:-}
+volumes:
+  gateway-data:

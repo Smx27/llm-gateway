@@ -1,0 +1,8 @@
+bin/
+obj/
+node_modules/
+/data/
+/.demo-data/
+/src/Gateway/data/
+/src/Gateway/wwwroot/
+.env

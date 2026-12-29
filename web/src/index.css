@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-600.css';
+
+:root {
+  color-scheme: dark;
+  --page: #0c0c11; --panel: #16161e; --sunk: #252532; --ink: #f6f5fc; --soft: #a3a3b7; --line: #2a2a37; --edge: #74748a;
+  --accent: #b19aff; --on-accent: #1c1033; --accent-wash: #2c2348; --ok: #50deaf; --warn: #ffc376; --bad: #ff8496; --bad-bg: #331722; --warn-bg: #2b2413;
+  --c1: #ab91ff; --c2: #ffac71; --c3: #62c6ff; --c4: #54dfb5; --c5: #ff8ec4; --c6: #cbd5e1;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --page: #f1f5f9; --panel: #ffffff; --sunk: #e9eef5; --ink: #0f172a; --soft: #475569; --line: #dbe2ea; --edge: #8494a8;
+  --accent: #6940cf; --on-accent: #ffffff; --accent-wash: #eee8ff; --ok: #067353; --warn: #92400e; --bad: #b91c1c; --bad-bg: #fee2e2; --warn-bg: #fef3c7;
+  --c1: #7148db; --c2: #c0510c; --c3: #1676bd; --c4: #078460; --c5: #be185d; --c6: #475569;
+}
+@theme inline {
+  --color-page: var(--page); --color-panel: var(--panel); --color-sunk: var(--sunk); --color-ink: var(--ink); --color-soft: var(--soft);
+  --color-line: var(--line); --color-edge: var(--edge); --color-accent: var(--accent); --color-on-accent: var(--on-accent); --color-accent-wash: var(--accent-wash);
+  --color-ok: var(--ok); --color-warn: var(--warn); --color-bad: var(--bad); --color-bad-bg: var(--bad-bg); --color-warn-bg: var(--warn-bg);
+  --font-sans: 'Inter Variable', system-ui, sans-serif; --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+@layer base {
+  * { scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
+  html { background: var(--page); }
+  html:has(dialog[open]) { overflow: hidden; }
+  body { background: var(--page); color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.5; }
+  h1, h2, h3 { text-wrap: balance; }
+  button, select, summary, a, label:has(input[type='checkbox']) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.5; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  a, button { transition: background-color 180ms, color 180ms, border-color 180ms, opacity 180ms, scale 120ms; }
+  table { width: 100%; border-collapse: collapse; }
+  th { font-weight: 500; font-size: 13px; color: var(--soft); text-align: left; white-space: nowrap; }
+  th, td { padding: 9px 12px; vertical-align: middle; }
+  :is(th, td):first-child { padding-left: 16px; }
+  :is(th, td):last-child { padding-right: 16px; }
+  tbody tr { border-top: 1px solid var(--line); }
+  tbody tr:hover { background: color-mix(in srgb, var(--sunk) 55%, transparent); }
+  dialog { color: var(--ink); }
+  dialog::backdrop { background: rgb(2 6 23 / 0.7); }
+  dialog[open] { animation: arrive 200ms ease-out; }
+}
+@layer utilities {
+  .rise { animation: rise 460ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .enter { animation: enter 420ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .pop { animation: pop 320ms cubic-bezier(0.3, 1.5, 0.6, 1) backwards; }
+  .grow-x { transform-origin: left; animation: grow-x 800ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .reveal { animation: reveal 1100ms cubic-bezier(0.4, 0, 0.2, 1) backwards; }
+  .tip { animation: pop 300ms 1000ms ease-out backwards; }
+  .pill { transition: left 260ms cubic-bezier(0.3, 0.9, 0.3, 1), top 260ms cubic-bezier(0.3, 0.9, 0.3, 1), width 260ms cubic-bezier(0.3, 0.9, 0.3, 1); }
+  .draw path { stroke-dasharray: 1; animation: draw 900ms ease-out backwards; }
+  .shimmer { background: linear-gradient(90deg, var(--sunk) 30%, var(--edge) 50%, var(--sunk) 70%) 0 / 300% 100%; animation: shimmer 1.4s linear infinite; }
+  .glow::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 250ms; background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 14%, transparent), transparent); }
+  .glow:hover::before { opacity: 1; }
+  .page { view-transition-name: page; }
+  .theming .page { view-transition-name: none; }
+  .meter { mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 7px); }
+}
+@media (pointer: coarse) { button, select, input:not([type='checkbox']), nav a { min-height: 44px; } }
+@keyframes arrive { from { opacity: 0; translate: 16px 0; } }
+@keyframes rise { from { opacity: 0; translate: 0 14px; } }
+@keyframes enter { from { opacity: 0; translate: 0 -10px; background: var(--accent-wash); } }
+@keyframes pop { from { opacity: 0; scale: 0.4; } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes reveal { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes leave { to { opacity: 0; } }
+.slice { transition: stroke-width .24s, opacity .24s; animation: trace .85s ease-out; }
+@keyframes trace { from {stroke-dasharray:0 100} }
+@keyframes come { from { opacity: 0; translate: 0 10px; } }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) {
+    .page section.bg-panel, .capacity > li {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 22%;
+    }
+  }
+}
+.page { padding-block: 30px; }
+.page h1 { font: 670 1.8rem/1.3 var(--font-sans); letter-spacing: -.045em; }
+.page h2 { letter-spacing: -.02em; font-size: 16px; }
+.page :is(section.bg-panel,.glow,.capacity>li) { border-radius: 16px; box-shadow: inset 0 1px #ffffff04, 0 4px 12px #00000006; }
+.page section.bg-panel > .border-b:first-child { border: none; padding: 18px 20px 6px; }
+aside { background: color-mix(in srgb,var(--panel) 65%,var(--page)); }
+nav p { text-transform: uppercase; letter-spacing: .11em; font-size: 10.5px !important; font-weight: 650; margin-bottom: 8px !important; }
+nav a { min-height: 42px; gap: 12px; }
+nav a svg { width: 18px; height: 18px; stroke-width: 1.75; }
+nav a:hover { background: color-mix(in srgb,var(--sunk) 45%,transparent); }
+nav a[data-on] { color: var(--accent); }
+nav .pill { background: var(--accent-wash); border-radius: 10px; }
+[role=group].relative { border-radius: 11px; }
+[role=group] .pill { border-radius: 7px; }
+[aria-label="Time range"] button { font-size: 13px; }
+.glow,.capacity>li { transition: border-color .25s, transform .25s; }
+.glow:hover,.capacity>li:hover { border-color: color-mix(in srgb,var(--accent) 45%,var(--line)); transform: translateY(-2px); }
+.network { background: radial-gradient(ellipse at center, color-mix(in srgb,var(--accent) 12%,transparent), transparent 65%), radial-gradient(var(--line) .9px, transparent 1px) center/15px 15px; }
+.network li { display: flex; align-items:center; gap:10px; background: var(--panel); border-radius: 12px; padding: 10px; box-shadow: 0 4px 12px #0001; }
+.network li > svg { flex:none; width:32px; height:32px; padding:6px; border-radius:9px; background:var(--sunk); }
+.network li a:hover { color:var(--accent); }
+.network li .inline-flex { font-size:12px; }
+.traffic h2 { display:flex; align-items:center; gap:10px; }
+.traffic h2::before { content:''; width:7px; height:7px; background:var(--ok); border-radius:50%; box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 12%,transparent); }
+.page dialog { border-radius:16px; border-color:var(--line); }
+.core { background:linear-gradient(135deg,#c3adff,#8c60fa 56%,#6940d0); border:1px solid #d4baff; box-shadow:0 0 36px #905bff70; }
+.core::before,.core::after { content:''; position:absolute; inset:-9px; border:1px solid #a885ff66; border-radius:33%; }
+.core::after { inset:-19px; border-color:#a885ff30; }
+@media(max-width:639px) {
+  .network li > svg {display:none}
+  .network li {padding:6px;}
+  .network li span,.network li a {font-size:11px;}
+  .page {padding-block:18px;}
+  [aria-label="Time range"] button {padding-inline:8px;}
+}
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(page) { animation: leave 110ms ease-out both; }
+::view-transition-new(page) { animation: come 240ms 100ms ease-out both; }
+::view-transition-group(page) { animation: none; }
+@media (prefers-reduced-motion: reduce) { *, *::backdrop { transition: none !important; animation: none !important; } }
